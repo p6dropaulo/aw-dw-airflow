@@ -1,0 +1,14 @@
+﻿     regiao     | pedidos | frete_medio_por_pedido 
+----------------+---------+------------------------
+ Central        |     385 |                 621.08
+ Northeast      |     352 |                 595.80
+ Southeast      |     486 |                 492.09
+ Canada         |    4067 |                 119.61
+ Southwest      |    6224 |                 113.46
+ Northwest      |    4594 |                 102.45
+ France         |    2672 |                  77.36
+ United Kingdom |    3219 |                  66.82
+ Germany        |    2623 |                  51.23
+ Australia      |    6843 |                  40.33
+(10 rows)
+

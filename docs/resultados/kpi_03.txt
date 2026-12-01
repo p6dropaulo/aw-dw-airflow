@@ -1,0 +1,8 @@
+﻿  categoria  | desconto_medio_pct 
+-------------+--------------------
+ Clothing    |             0.9790
+ Accessories |             0.5230
+ Bikes       |             0.5199
+ Components  |             0.0442
+(4 rows)
+

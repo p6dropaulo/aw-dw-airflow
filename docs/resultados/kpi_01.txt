@@ -1,0 +1,44 @@
+﻿ ano  |     regiao     | faturamento_bruto 
+------+----------------+-------------------
+ 2011 | Southwest      |        2807806.92
+ 2011 | Northwest      |        2337322.52
+ 2011 | Canada         |        1875422.96
+ 2011 | Southeast      |        1642283.50
+ 2011 | Australia      |        1532156.31
+ 2011 | Central        |        1000920.65
+ 2011 | Northeast      |         626632.38
+ 2011 | United Kingdom |         362888.62
+ 2011 | Germany        |         246860.54
+ 2011 | France         |         213817.76
+ 2012 | Southwest      |        8354283.21
+ 2012 | Canada         |        5900566.93
+ 2012 | Northwest      |        4767391.91
+ 2012 | Southeast      |        2986357.59
+ 2012 | Central        |        2968940.39
+ 2012 | Northeast      |        2913091.10
+ 2012 | Australia      |        2124783.18
+ 2012 | United Kingdom |        1584367.89
+ 2012 | France         |        1561044.00
+ 2012 | Germany        |         550070.74
+ 2013 | Southwest      |        9173276.13
+ 2013 | Canada         |        6268831.08
+ 2013 | Northwest      |        6062282.32
+ 2013 | Australia      |        4258860.65
+ 2013 | France         |        3838838.50
+ 2013 | United Kingdom |        3660073.09
+ 2013 | Central        |        3006769.37
+ 2013 | Northeast      |        2643410.27
+ 2013 | Germany        |        2594361.76
+ 2013 | Southeast      |        2415347.54
+ 2014 | Southwest      |        3980811.54
+ 2014 | Northwest      |        3005932.73
+ 2014 | Australia      |        2768069.87
+ 2014 | Canada         |        2396304.04
+ 2014 | United Kingdom |        2095509.49
+ 2014 | France         |        1677771.66
+ 2014 | Germany        |        1554567.03
+ 2014 | Central        |         959222.03
+ 2014 | Southeast      |         876568.48
+ 2014 | Northeast      |         780072.63
+(40 rows)
+

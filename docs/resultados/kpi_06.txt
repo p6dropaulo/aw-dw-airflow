@@ -1,0 +1,21 @@
+﻿      nome_vendedor       | pedidos | itens_vendidos | receita_liquida 
+--------------------------+---------+----------------+-----------------
+ Linda Mitchell           |     418 |          27229 |     10367007.43
+ Jillian Carson           |     473 |          27051 |     10065803.54
+ Michael Blythe           |     450 |          23058 |      9293903.01
+ Jae Pak                  |     348 |          26231 |      8503338.65
+ Tsvi Reiter              |     429 |          16431 |      7171012.75
+ Shu Ito                  |     242 |          15397 |      6427005.56
+ José Saraiva             |     271 |          15220 |      5926418.36
+ Ranjit Varkey Chudukatil |     175 |          14085 |      4509888.93
+ David Campbell           |     189 |           8172 |      3729945.35
+ Garrett Vargas           |     234 |          11544 |      3609447.22
+ Pamela Ansman-Wolfe      |      95 |           7360 |      3325102.60
+ Tete Mensa-Annan         |     140 |           5650 |      2312545.69
+ Rachel Valdez            |     130 |           7033 |      1827066.71
+ Lynn Tsoflias            |     109 |           4123 |      1421810.93
+ Stephen Jiang            |      48 |           3095 |      1092123.86
+ Amy Alberts              |      39 |           2012 |       732759.18
+ Syed Abbas               |      16 |            825 |       172524.45
+(17 rows)
+

@@ -1,0 +1,39 @@
+﻿  categoria  |   subcategoria    | quantidade_vendida 
+-------------+-------------------+--------------------
+ Accessories | Helmets           |              19541
+ Accessories | Tires and Tubes   |              18006
+ Accessories | Bottles and Cages |              10552
+ Accessories | Cleaners          |               3319
+ Accessories | Bike Racks        |               3166
+ Accessories | Hydration Packs   |               2761
+ Accessories | Fenders           |               2121
+ Accessories | Pumps             |               1130
+ Accessories | Locks             |               1087
+ Accessories | Bike Stands       |                249
+ Bikes       | Road Bikes        |              47196
+ Bikes       | Mountain Bikes    |              28321
+ Bikes       | Touring Bikes     |              14751
+ Clothing    | Jerseys           |              22711
+ Clothing    | Gloves            |              13012
+ Clothing    | Shorts            |               9967
+ Clothing    | Caps              |               8311
+ Clothing    | Vests             |               6738
+ Clothing    | Socks             |               5217
+ Clothing    | Tights            |               4589
+ Clothing    | Bib-Shorts        |               3125
+ Components  | Road Frames       |              11753
+ Components  | Mountain Frames   |              11621
+ Components  | Wheels            |               5273
+ Components  | Handlebars        |               3950
+ Components  | Pedals            |               3931
+ Components  | Touring Frames    |               3725
+ Components  | Saddles           |               2145
+ Components  | Derailleurs       |               1166
+ Components  | Cranksets         |               1107
+ Components  | Brakes            |               1035
+ Components  | Headsets          |               1009
+ Components  | Bottom Brackets   |                921
+ Components  | Chains            |                774
+ Components  | Forks             |                634
+(35 rows)
+

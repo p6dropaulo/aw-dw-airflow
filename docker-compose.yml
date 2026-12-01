@@ -1,0 +1,122 @@
+x-airflow-common: &airflow-common
+  build:
+    context: .
+    dockerfile: Dockerfile.airflow
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD}@postgres_airflow:5432/airflow"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__FERNET_KEY_CMD: "cat /run/secrets/fernet_key"
+  secrets:
+    - fernet_key
+  volumes:
+    - "./dags:/opt/airflow/dags"
+    - "./logs:/opt/airflow/logs"
+    - "./plugins:/opt/airflow/plugins"
+    - "./scripts:/opt/airflow/scripts:ro"
+    - "./sql/kpis:/opt/airflow/sql/kpis:ro"
+  depends_on:
+    postgres_airflow:
+      condition: service_healthy
+
+services:
+  # DW (e banco stage, na mesma instância)
+  postgres_dw:
+    image: postgres:15
+    container_name: postgres_dw
+    environment:
+      POSTGRES_USER: admin_dw
+      POSTGRES_DB: adventureworks_dw
+      POSTGRES_PASSWORD_FILE: /run/secrets/dw_password
+    secrets:
+      - dw_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - "./sql/ddl:/docker-entrypoint-initdb.d"
+      - "./sql/stage:/scripts/stage:ro"
+      - "dw_data:/var/lib/postgresql/data"
+    restart: unless-stopped
+
+  # Origem: OLTP (SQL Server)
+  sqlserver_oltp:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver_oltp
+    environment:
+      ACCEPT_EULA: "Y"
+    secrets:
+      - mssql_sa_password
+    command:
+      - /bin/bash
+      - -c
+      - 'export MSSQL_SA_PASSWORD="$$(cat /run/secrets/mssql_sa_password)" && exec /opt/mssql/bin/sqlservr'
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - "./backup:/var/opt/mssql/backup"
+      - "mssql_data:/var/opt/mssql"
+    restart: unless-stopped
+
+  # Metadados do Airflow
+  postgres_airflow:
+    image: postgres:15
+    container_name: postgres_airflow
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      POSTGRES_DB: airflow
+    volumes:
+      - "airflow_meta:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+  airflow-init:
+    <<: *airflow-common
+    container_name: airflow_init
+    secrets:
+      - fernet_key
+      - airflow_admin_password
+      - mssql_sa_password
+      - dw_password
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - 'airflow db migrate && airflow users create --username admin --password "$$(cat /run/secrets/airflow_admin_password)" --firstname Admin --lastname User --role Admin --email admin@example.com && python /opt/airflow/scripts/criar_conexoes.py'
+
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: airflow_webserver
+    command: webserver
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: airflow_scheduler
+    command: scheduler
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+secrets:
+  fernet_key:
+    file: ./secrets/fernet_key.txt
+  airflow_admin_password:
+    file: ./secrets/airflow_admin_password.txt
+  mssql_sa_password:
+    file: ./secrets/mssql_sa_password.txt
+  dw_password:
+    file: ./secrets/dw_password.txt
+
+volumes:
+  dw_data:
+  mssql_data:
+  airflow_meta:

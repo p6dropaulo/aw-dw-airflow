@@ -1,0 +1,8 @@
+backup/*.bak
+logs/
+__pycache__/
+*.pyc
+.env
+desktop.ini
+Thumbs.db
+secrets/

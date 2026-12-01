@@ -1,0 +1,24 @@
+﻿         nome_cliente          | tipo_cliente | pedidos | ticket_medio 
+-------------------------------+--------------+---------+--------------
+ Westside Plaza                | Loja         |       4 |    133739.07
+ Roadway Bicycle Supply        | Loja         |       4 |    109230.41
+ Tread Industries              | Loja         |       4 |    107997.89
+ Hardware Components           | Loja         |       4 |    102120.86
+ Perfect Toys                  | Loja         |       4 |     97760.15
+ Outdoor Equipment Store       | Loja         |       8 |     93289.69
+ Eastside Sporting Goods       | Loja         |       4 |     89427.19
+ Rally Master Company Inc      | Loja         |       4 |     88785.50
+ Bicycle Merchandise Warehouse | Loja         |       4 |     88701.31
+ Camping and Sports Store      | Loja         |       4 |     85837.45
+ Global Bike Retailers         | Loja         |       4 |     84439.18
+ Field Trip Store              | Loja         |       8 |     83952.25
+ Metropolitan Equipment        | Loja         |       8 |     80468.24
+ Action Bicycle Specialists    | Loja         |       4 |     80438.21
+ Eastside Department Store     | Loja         |       8 |     79528.31
+ Sheet Metal Manufacturing     | Loja         |       8 |     77167.56
+ Top Sports Supply             | Loja         |       8 |     75319.99
+ Metro Metals Co.              | Loja         |       4 |     74996.30
+ Modular Cycle Systems         | Loja         |       8 |     73315.62
+ Golf and Cycle Store          | Loja         |       8 |     73189.55
+(20 rows)
+

@@ -1,0 +1,6 @@
+﻿   canal    | pedidos | receita_liquida | pct_receita 
+------------+---------+-----------------+-------------
+ Presencial |    3806 |     80487704.20 |       73.27
+ Online     |   27659 |     29358677.22 |       26.73
+(2 rows)
+

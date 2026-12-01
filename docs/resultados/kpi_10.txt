@@ -1,0 +1,14 @@
+﻿          nome_produto           |  categoria  | quantidade_vendida 
+---------------------------------+-------------+--------------------
+ AWC Logo Cap                    | Clothing    |               8311
+ Water Bottle - 30 oz.           | Accessories |               6815
+ Sport-100 Helmet, Blue          | Accessories |               6743
+ Long-Sleeve Logo Jersey, L      | Clothing    |               6592
+ Sport-100 Helmet, Black         | Accessories |               6532
+ Sport-100 Helmet, Red           | Accessories |               6266
+ Classic Vest, S                 | Clothing    |               4247
+ Patch Kit/8 Patches             | Accessories |               3865
+ Short-Sleeve Classic Jersey, XL | Clothing    |               3864
+ Long-Sleeve Logo Jersey, M      | Clothing    |               3636
+(10 rows)
+
